@@ -1,0 +1,21 @@
+
+# .NET generated files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# React generated files
+**/node_modules/
+**/dist/
+
+# Local development secrets/settings
+EventManagement.Api/appsettings.Development.json
+**/.env
+**/.env.*
+
+# Logs
+*.log
