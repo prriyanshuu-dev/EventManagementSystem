@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import "./App.css";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CreateEvent from "./pages/CreateEvent";
@@ -6,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import EditEvent from "./pages/EditEvent";
 import EventDetails from "./pages/EventDetails";
 import Events from "./pages/Events";
+import Home from "./pages/Home";
 import Login from "./pages/LoginPage";
 import ManageEvents from "./pages/ManageEvents";
 import MyBookings from "./pages/MyBookings";
@@ -16,7 +18,7 @@ function App() {
     <BrowserRouter>
       <Navbar />
       <Routes>
-        <Route path="/" element={<h1>Event Management System</h1>} />
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/events/:id" element={<EventDetails />} />

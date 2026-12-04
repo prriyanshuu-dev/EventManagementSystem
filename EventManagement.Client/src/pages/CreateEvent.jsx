@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
@@ -25,6 +26,7 @@ function CreateEvent() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage("");
 
     try {
       await api.post("/Events", {
@@ -42,40 +44,149 @@ function CreateEvent() {
   };
 
   return (
-    <div>
-      <h1>Create New Event</h1>
+    <div className="page-container create-event-page">
 
-      <form onSubmit={handleSubmit}>
-        <input name="title" placeholder="Event Title"
-          value={formData.title} onChange={handleChange} required />
-        <br /><br />
+      <section className="create-event-header">
+        <div>
+          <span className="events-eyebrow">BRING YOUR IDEAS TO LIFE</span>
+          <h1>Create Something <span>Amazing.</span></h1>
+          <p>Plan your next event and make it memorable.</p>
+        </div>
 
-        <textarea name="description" placeholder="Description"
-          value={formData.description} onChange={handleChange} required />
-        <br /><br />
+        <div className="create-event-art">🎪</div>
+      </section>
 
-        <input name="location" placeholder="Location"
-          value={formData.location} onChange={handleChange} required />
-        <br /><br />
+      <div className="create-event-form-card card">
 
-        <label>Start Date:</label>
-        <input type="datetime-local" name="startDate"
-          value={formData.startDate} onChange={handleChange} required />
-        <br /><br />
+        <div className="create-form-heading">
+          <div className="create-form-icon">✦</div>
+          <div>
+            <h2>Event Information</h2>
+            <p>Enter the details of your new event below.</p>
+          </div>
+        </div>
 
-        <label>End Date:</label>
-        <input type="datetime-local" name="endDate"
-          value={formData.endDate} onChange={handleChange} required />
-        <br /><br />
+        <form onSubmit={handleSubmit} className="create-event-form">
 
-        <input type="number" name="capacity" placeholder="Capacity"
-          min="1" value={formData.capacity} onChange={handleChange} required />
-        <br /><br />
+          <div className="create-form-section-title">
+            <span>01</span>
+            Basic Details
+          </div>
 
-        <button type="submit">Create Event</button>
-      </form>
+          <div className="create-form-field">
+            <label htmlFor="event-title">Event Title</label>
+            <input
+              id="event-title"
+              type="text"
+              name="title"
+              placeholder="Enter your event title"
+              value={formData.title}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-      <p>{message}</p>
+          <div className="create-form-field">
+            <label htmlFor="event-description">Event Description</label>
+            <textarea
+              id="event-description"
+              name="description"
+              placeholder="Tell people what your event is about..."
+              value={formData.description}
+              onChange={handleChange}
+              rows={5}
+              required
+            />
+          </div>
+
+          <div className="create-form-field">
+            <label htmlFor="event-location">Event Location</label>
+            <input
+              id="event-location"
+              type="text"
+              name="location"
+              placeholder="Enter venue or location"
+              value={formData.location}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="create-form-divider"></div>
+
+          <div className="create-form-section-title">
+            <span>02</span>
+            Date & Timing
+          </div>
+
+          <div className="create-form-row">
+            <div className="create-form-field">
+              <label htmlFor="event-start">Start Date & Time</label>
+              <input
+                id="event-start"
+                type="datetime-local"
+                name="startDate"
+                value={formData.startDate}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="create-form-field">
+              <label htmlFor="event-end">End Date & Time</label>
+              <input
+                id="event-end"
+                type="datetime-local"
+                name="endDate"
+                value={formData.endDate}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="create-form-divider"></div>
+
+          <div className="create-form-section-title">
+            <span>03</span>
+            Event Capacity
+          </div>
+
+          <div className="create-form-field capacity-field">
+            <label htmlFor="event-capacity">Maximum Participants</label>
+            <input
+              id="event-capacity"
+              type="number"
+              name="capacity"
+              min="1"
+              value={formData.capacity}
+              onChange={handleChange}
+              required
+            />
+            <small>Set the maximum number of people who can book this event.</small>
+          </div>
+
+          {message && (
+            <div className="create-event-error">{message}</div>
+          )}
+
+          <div className="create-form-actions">
+            <button
+              type="button"
+              className="create-cancel-button"
+              onClick={() => navigate("/events")}
+            >
+              Cancel
+            </button>
+
+            <button type="submit" className="create-submit-button">
+              Create Event <span>→</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+
     </div>
   );
 }

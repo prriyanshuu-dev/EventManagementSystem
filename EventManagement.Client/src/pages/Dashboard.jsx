@@ -1,9 +1,13 @@
+
 import { useEffect, useState } from "react";
 import api from "../services/api";
 
 function Dashboard() {
   const [stats, setStats] = useState(null);
   const [message, setMessage] = useState("Loading dashboard...");
+
+  const fullName = localStorage.getItem("fullName");
+  const role = localStorage.getItem("role");
 
   useEffect(() => {
     const fetchDashboard = async () => {
@@ -19,47 +23,111 @@ function Dashboard() {
     fetchDashboard();
   }, []);
 
-  
+  const statCards = stats
+    ? [
+        {
+          title: "Total Events",
+          value: stats.totalEvents,
+          icon: "🎪",
+          color: "dashboard-purple",
+          description: "Events in your system",
+        },
+        {
+          title: "Total Bookings",
+          value: stats.totalBookings,
+          icon: "🎟️",
+          color: "dashboard-blue",
+          description: "All booking records",
+        },
+        {
+          title: "Confirmed Bookings",
+          value: stats.confirmedBookings,
+          icon: "✓",
+          color: "dashboard-green",
+          description: "Successfully confirmed",
+        },
+        {
+          title: "Cancelled Bookings",
+          value: stats.cancelledBookings,
+          icon: "↗",
+          color: "dashboard-orange",
+          description: "Cancelled booking records",
+        },
+      ]
+    : [];
+
   return (
-    <div style={{ padding: "25px" }}>
-      <h1>Event Management Dashboard</h1>
-      <p>Overview of your event activities</p>
+    <div className="page-container dashboard-page">
 
-      {message && <p>{message}</p>}
+      <section className="dashboard-welcome">
+        <div>
+          <span className="events-eyebrow">YOUR EVENT SPACE</span>
 
-      {stats && (
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "20px",
-          marginTop: "25px"
-        }}>
+          <h1>
+            Welcome back, <span>{fullName?.split(" ")[0] || "there"}!</span>
+          </h1>
 
-          <div style={{ background: "#e3f2fd", padding: "25px", borderRadius: "12px" }}>
-            <h3>Total Events</h3>
-            <h1>{stats.totalEvents}</h1>
-          </div>
+          <p>
+            Here's what's happening with your events today.
+          </p>
+        </div>
 
-          <div style={{ background: "#e8f5e9", padding: "25px", borderRadius: "12px" }}>
-            <h3>Total Bookings</h3>
-            <h1>{stats.totalBookings}</h1>
-          </div>
+        <div className="dashboard-welcome-art">
+          <span>✦</span>
+          <div>🎉</div>
+        </div>
+      </section>
 
-          <div style={{ background: "#fff3e0", padding: "25px", borderRadius: "12px" }}>
-            <h3>Confirmed Bookings</h3>
-            <h1>{stats.confirmedBookings}</h1>
-          </div>
+      <section className="dashboard-overview">
+        <div>
+          <span className="form-eyebrow">OVERVIEW</span>
+          <h2 className="page-heading">Dashboard Statistics</h2>
+          <p className="page-subtitle">
+            Track your event activities at a glance.
+          </p>
+        </div>
 
-          <div style={{ background: "#ffebee", padding: "25px", borderRadius: "12px" }}>
-            <h3>Cancelled Bookings</h3>
-            <h1>{stats.cancelledBookings}</h1>
-          </div>
+        <span className="dashboard-role">
+          {role === "Super Admin" ? "🛡️ Super Admin" : "✨ Event Organiser"}
+        </span>
+      </section>
 
+      {message && (
+        <div className="dashboard-message card">
+          <p>{message}</p>
         </div>
       )}
+
+      {stats && (
+        <div className="dashboard-stats-grid">
+          {statCards.map((card) => (
+            <div className={`dashboard-stat-card ${card.color}`} key={card.title}>
+              <div className="dashboard-stat-top">
+                <span>{card.title}</span>
+                <div className="dashboard-stat-icon">{card.icon}</div>
+              </div>
+
+              <h2>{card.value ?? 0}</h2>
+
+              <p>{card.description}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <section className="dashboard-bottom-card">
+        <div className="dashboard-bottom-icon">🚀</div>
+        <div>
+          <h3>Make every event memorable!</h3>
+          <p>
+            Keep track of your bookings and event activities
+            from one place.
+          </p>
+        </div>
+      </section>
+
     </div>
   );
-
 }
 
 export default Dashboard;

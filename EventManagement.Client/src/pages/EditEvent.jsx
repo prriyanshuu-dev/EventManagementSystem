@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
@@ -50,6 +51,7 @@ function EditEvent() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage("");
 
     try {
       await api.put(`/Events/${id}`, {
@@ -67,42 +69,149 @@ function EditEvent() {
   };
 
   return (
-    <div>
-      <h1>Edit Event</h1>
+    <div className="page-container create-event-page">
 
-      {message && <p>{message}</p>}
+      <section className="create-event-header edit-event-header">
+        <div>
+          <span className="events-eyebrow">MAKE IT EVEN BETTER</span>
+          <h1>Edit Your <span>Event.</span></h1>
+          <p>Update your event information and keep everything up to date.</p>
+        </div>
+
+        <div className="create-event-art">✏️</div>
+      </section>
+
+      {message && (
+        <div className="edit-event-message">{message}</div>
+      )}
 
       {!message && (
-        <form onSubmit={handleSubmit}>
-          <input name="title" value={formData.title}
-            onChange={handleChange} required />
-          <br /><br />
+        <div className="create-event-form-card card">
 
-          <textarea name="description" value={formData.description}
-            onChange={handleChange} required />
-          <br /><br />
+          <div className="create-form-heading">
+            <div className="create-form-icon">✦</div>
+            <div>
+              <h2>Update Event Information</h2>
+              <p>Make changes to your event details below.</p>
+            </div>
+          </div>
 
-          <input name="location" value={formData.location}
-            onChange={handleChange} required />
-          <br /><br />
+          <form onSubmit={handleSubmit} className="create-event-form">
 
-          <label>Start Date:</label>
-          <input type="datetime-local" name="startDate"
-            value={formData.startDate} onChange={handleChange} required />
-          <br /><br />
+            <div className="create-form-section-title">
+              <span>01</span>
+              Basic Details
+            </div>
 
-          <label>End Date:</label>
-          <input type="datetime-local" name="endDate"
-            value={formData.endDate} onChange={handleChange} required />
-          <br /><br />
+            <div className="create-form-field">
+              <label htmlFor="edit-title">Event Title</label>
+              <input
+                id="edit-title"
+                name="title"
+                placeholder="Enter event title"
+                value={formData.title}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <input type="number" name="capacity" min="1"
-            value={formData.capacity} onChange={handleChange} required />
-          <br /><br />
+            <div className="create-form-field">
+              <label htmlFor="edit-description">Event Description</label>
+              <textarea
+                id="edit-description"
+                name="description"
+                placeholder="Describe your event..."
+                value={formData.description}
+                onChange={handleChange}
+                rows={5}
+                required
+              />
+            </div>
 
-          <button type="submit">Update Event</button>
-        </form>
+            <div className="create-form-field">
+              <label htmlFor="edit-location">Event Location</label>
+              <input
+                id="edit-location"
+                name="location"
+                placeholder="Enter event location"
+                value={formData.location}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="create-form-divider"></div>
+
+            <div className="create-form-section-title">
+              <span>02</span>
+              Date & Timing
+            </div>
+
+            <div className="create-form-row">
+              <div className="create-form-field">
+                <label htmlFor="edit-start">Start Date & Time</label>
+                <input
+                  id="edit-start"
+                  type="datetime-local"
+                  name="startDate"
+                  value={formData.startDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div className="create-form-field">
+                <label htmlFor="edit-end">End Date & Time</label>
+                <input
+                  id="edit-end"
+                  type="datetime-local"
+                  name="endDate"
+                  value={formData.endDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="create-form-divider"></div>
+
+            <div className="create-form-section-title">
+              <span>03</span>
+              Event Capacity
+            </div>
+
+            <div className="create-form-field capacity-field">
+              <label htmlFor="edit-capacity">Maximum Participants</label>
+              <input
+                id="edit-capacity"
+                type="number"
+                name="capacity"
+                min="1"
+                value={formData.capacity}
+                onChange={handleChange}
+                required
+              />
+              <small>Set the maximum number of participants.</small>
+            </div>
+
+            <div className="create-form-actions">
+              <button
+                type="button"
+                className="create-cancel-button"
+                onClick={() => navigate("/manage-events")}
+              >
+                Cancel
+              </button>
+
+              <button type="submit" className="create-submit-button">
+                Save Changes <span>→</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
       )}
+
     </div>
   );
 }

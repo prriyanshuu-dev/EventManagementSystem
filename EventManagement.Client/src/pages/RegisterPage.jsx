@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 function RegisterPage() {
@@ -12,6 +12,8 @@ function RegisterPage() {
     password: "",
   });
 
+  const [message, setMessage] = useState("");
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -21,13 +23,14 @@ function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage("");
 
     try {
       await api.post("/Auth/register", formData);
       alert("Registration successful! Please login.");
       navigate("/login");
     } catch (error) {
-      alert(
+      setMessage(
         error.response?.data?.message ||
         "Registration failed. Please try again."
       );
@@ -35,46 +38,121 @@ function RegisterPage() {
   };
 
   return (
-    <div>
-      <h1>Create Account</h1>
+    <div className="auth-page">
+      <div className="auth-layout">
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="fullName"
-          placeholder="Full Name"
-          value={formData.fullName}
-          onChange={handleChange}
-          required
-        />
+        <section className="auth-visual">
+          <div className="auth-brand">
+            <span className="brand-icon">✦</span>
+            <span>Event Management System</span>
+          </div>
 
-        <br /><br />
+          <div className="auth-visual-content">
+            <span className="auth-tagline">YOUR JOURNEY STARTS HERE</span>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
+            <h1>
+              Join the fun.
+              <br />
+              <span>Create</span>
+              <br />
+              memories.
+            </h1>
 
-        <br /><br />
+            <p>
+              Become part of an exciting community.
+              Discover events, meet new people and
+              make every moment memorable.
+            </p>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password (minimum 8 characters)"
-          value={formData.password}
-          onChange={handleChange}
-          minLength={8}
-          required
-        />
+            <div className="floating-event-card">
+              <span className="event-card-icon">🌟</span>
+              <div>
+                <strong>New experiences await!</strong>
+                <small>One account. Endless possibilities.</small>
+              </div>
+            </div>
+          </div>
 
-        <br /><br />
+          <div className="auth-decoration auth-decoration-one"></div>
+          <div className="auth-decoration auth-decoration-two"></div>
 
-        <button type="submit">Register</button>
-      </form>
+          <div className="auth-footer">
+            Your events, your experiences, your memories.
+          </div>
+        </section>
+
+        <section className="auth-form-section">
+          <div className="auth-form-wrapper">
+
+            <div className="auth-mobile-brand">
+              ✦ Event Management System
+            </div>
+
+            <span className="form-eyebrow">GET STARTED</span>
+
+            <h2>Create account</h2>
+
+            <p className="form-description">
+              Fill in your details to join us.
+            </p>
+
+            <form onSubmit={handleSubmit} className="auth-form">
+
+              <label htmlFor="register-name">Full name</label>
+              <input
+                id="register-name"
+                type="text"
+                name="fullName"
+                placeholder="Enter your full name"
+                value={formData.fullName}
+                onChange={handleChange}
+                required
+              />
+
+              <label htmlFor="register-email">Email address</label>
+              <input
+                id="register-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+
+              <label htmlFor="register-password">Password</label>
+              <input
+                id="register-password"
+                type="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                value={formData.password}
+                onChange={handleChange}
+                minLength={8}
+                required
+              />
+
+              {message && (
+                <div className="auth-error">
+                  {message}
+                </div>
+              )}
+
+              <button type="submit" className="auth-submit">
+                Create my account <span>→</span>
+              </button>
+
+            </form>
+
+            <p className="auth-switch">
+              Already have an account?
+              <Link to="/login"> Login here</Link>
+            </p>
+
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }

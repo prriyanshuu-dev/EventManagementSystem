@@ -1,7 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const role = localStorage.getItem("role");
   const fullName = localStorage.getItem("fullName");
 
@@ -12,29 +15,50 @@ function Navbar() {
     navigate("/login");
   };
 
+  const isActive = (path) =>
+    location.pathname === path ? "nav-link active" : "nav-link";
+
   return (
-    <nav>
-      <h2>Event Management System</h2>
+    <nav className="main-navbar">
+      <Link to="/" className="navbar-brand">
+        <span className="navbar-brand-icon">✦</span>
+        <span>Event Management <strong>System</strong></span>
+      </Link>
 
-      {fullName && <span>Welcome, {fullName}</span>}
+      <div className="navbar-links">
+        {role === "Participant" && (
+          <>
+            <Link className={isActive("/events")} to="/events">Events</Link>
+            <Link className={isActive("/my-bookings")} to="/my-bookings">My Bookings</Link>
+          </>
+        )}
 
-      {role === "Participant" && (
-        <>
-          <Link to="/events">Events</Link>{" "}
-          <Link to="/my-bookings">My Bookings</Link>
-        </>
-      )}
+        {(role === "Event Organiser" || role === "Super Admin") && (
+          <>
+            <Link className={isActive("/dashboard")} to="/dashboard">Dashboard</Link>
+            <Link className={isActive("/events")} to="/events">Events</Link>
+            <Link className={isActive("/create-event")} to="/create-event">Create Event</Link>
+            <Link className={isActive("/manage-events")} to="/manage-events">Manage Events</Link>
+          </>
+        )}
+      </div>
 
-      {(role === "Event Organiser" || role === "Super Admin") && (
-        <>
-          <Link to="/dashboard">Dashboard</Link>{" "}
-          <Link to="/events">Events</Link>{" "}
-          <Link to="/create-event">Create Event</Link>
-          <Link to="/manage-events">Manage Events</Link>
-        </>
-      )}
+      <div className="navbar-user">
+        {fullName && (
+          <span className="navbar-welcome">
+            <span className="user-avatar">
+              {fullName.charAt(0).toUpperCase()}
+            </span>
+            <span>Hi, {fullName.split(" ")[0]}</span>
+          </span>
+        )}
 
-      {role && <button onClick={handleLogout}>Logout</button>}
+        {role && (
+          <button className="navbar-logout" onClick={handleLogout}>
+            Logout <span>↗</span>
+          </button>
+        )}
+      </div>
     </nav>
   );
 }
