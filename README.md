@@ -72,7 +72,6 @@ It provides role-based access for three types of users:
 
 ## Project Structure
 
-```text
 EventManagementSystem/
 │
 ├── EventManagement.Api/
@@ -90,11 +89,15 @@ EventManagementSystem/
 │   │   └── services/
 │   └── package.json
 │
+├── EventManagement.Tests/
+│   └── EventValidationTests.cs
+│
 ├── .github/
 │   └── workflows/
+│       └── ci.yml
 │
+├── EventManagementSystem.slnx
 └── README.md
-```
 
 ## Prerequisites
 
@@ -142,6 +145,85 @@ Open the local URL displayed by Vite in your browser.
 The application uses JWT authentication to secure protected API endpoints.
 
 Access to features is controlled according to the user's assigned role.
+
+## API Documentation
+
+The backend exposes RESTful APIs through ASP.NET Core Web API.
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/Auth/register` | Register a new participant |
+| POST | `/api/Auth/login` | Authenticate user and generate JWT token |
+
+### Event APIs
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/Events` | Public |
+| GET | `/api/Events/{id}` | Public |
+| POST | `/api/Events` | Event Organiser, Super Admin |
+| PUT | `/api/Events/{id}` | Event Organiser, Super Admin |
+| DELETE | `/api/Events/{id}` | Event Organiser, Super Admin |
+
+### Booking APIs
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/Bookings` | Participant |
+| PUT | `/api/Bookings/cancel/{id}` | Participant |
+| GET | `/api/Bookings/my-bookings` | Participant |
+
+### Dashboard API
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/Dashboard/summary` | Event Organiser, Super Admin |
+
+### Security and Validation
+
+- JWT-based authentication for protected endpoints.
+- Role-based authorization.
+- Organisers can manage only their own events.
+- Super Admin can manage all events.
+- Participants can access and manage only their own bookings.
+- Event capacity and duplicate booking validation.
+- Booking creation uses a serializable database transaction.
+- Events with booking history cannot be deleted.
+
+## Unit Testing
+
+The project includes an xUnit test project to verify model validation rules.
+
+### Test Coverage
+- Valid event capacity passes validation.
+- Zero event capacity fails validation.
+- Event capacity above 10,000 fails validation.
+
+### Run Tests
+
+From the project root, execute:
+
+```bash
+dotnet test EventManagement.Tests/EventManagement.Tests.csproj
+```
+
+The current test suite contains 3 passing unit tests.
+
+## Continuous Integration (GitHub Actions)
+
+GitHub Actions is configured to automatically validate the project whenever code is pushed to the master branch or a pull request is created.
+
+### CI Pipeline Tasks
+- Restore .NET dependencies.
+- Build the backend and test projects in Release configuration.
+- Execute unit tests.
+- Install frontend dependencies.
+- Build the React frontend.
+
+The workflow helps verify that backend tests and frontend builds complete successfully before changes are integrated.
+
 
 ## GitHub Repository
 

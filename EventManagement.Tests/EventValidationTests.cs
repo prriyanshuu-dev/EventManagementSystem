@@ -4,7 +4,7 @@ using EventManagement.Api.Models;
 
 namespace EventManagement.Tests;
 
-public class UnitTest1
+public class EventValidationTests
 {
     [Fact]
     public void Event_WithValidCapacity_ShouldPassValidation()
