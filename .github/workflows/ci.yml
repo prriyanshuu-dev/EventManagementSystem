@@ -1,3 +1,4 @@
+
 name: CI - Event Management System
 
 on:
@@ -9,6 +10,7 @@ on:
 jobs:
   backend-build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,13 +21,17 @@ jobs:
           dotnet-version: "11.0.x"
 
       - name: Restore
-        run: dotnet restore EventManagement.Api/EventManagement.Api.csproj
+        run: dotnet restore EventManagementSystem.slnx
 
       - name: Build
-        run: dotnet build EventManagement.Api/EventManagement.Api.csproj --no-restore
+        run: dotnet build EventManagementSystem.slnx --configuration Release --no-restore
+
+      - name: Run Unit Tests
+        run: dotnet test EventManagement.Tests/EventManagement.Tests.csproj --configuration Release --no-build
 
   frontend-build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
